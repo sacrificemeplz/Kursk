@@ -1,0 +1,306 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>КУРСК 2026 / ПОРТАЛ</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=Dela+Gothic+One&family=EB+Garamond:ital,wght@0,400;0,700;1,400&family=Inter:wght@300;400;900&display=swap');
+
+        :root {
+            --bg: #0d0d0d;
+            --text: #f2ede4;
+            --accent: #b84339; 
+            --border: rgba(242, 237, 228, 0.1);
+        }
+
+        body, html {
+            background-color: var(--bg);
+            color: var(--text);
+            font-family: 'Inter', sans-serif;
+            margin: 0;
+            overflow: hidden; 
+            height: 100%;
+            width: 100%;
+        }
+
+        h1, h2, h3, .hype-font {
+            font-family: 'Dela Gothic One', cursive;
+            text-transform: uppercase;
+            line-height: 1;
+            text-align: center;
+        }
+
+        .serif { font-family: 'EB Garamond', serif; }
+
+        section {
+            height: 100vh;
+            width: 100%;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            padding: 20px;
+            position: relative;
+            flex-shrink: 0;
+        }
+
+        #main-wrapper {
+            display: flex;
+            flex-direction: column;
+            transition: transform 0.8s cubic-bezier(0.65, 0, 0.35, 1);
+            height: 100%;
+        }
+
+        .menu-grid {
+            display: grid;
+            grid-template-columns: 1fr;
+            gap: 20px;
+            width: 100%;
+            max-width: 800px;
+            margin: 40px auto 0;
+        }
+
+        @media (min-width: 768px) {
+            .menu-grid { grid-template-columns: 1fr 1fr; }
+        }
+
+        .menu-btn {
+            border: 2px solid var(--border);
+            padding: 1.5rem;
+            text-align: center;
+            transition: all 0.3s ease;
+            cursor: pointer;
+            background: rgba(255,255,255,0.02);
+        }
+
+        .menu-btn:hover {
+            border-color: var(--accent);
+            background: var(--accent);
+            transform: scale(1.02);
+        }
+
+        .menu-btn span {
+            font-family: 'Dela Gothic One', cursive;
+            font-size: 1rem;
+            display: block;
+        }
+
+        .img-wrap {
+            width: 100%;
+            max-width: 600px;
+            margin: 1rem 0;
+            border: 1px solid var(--border);
+            padding: 8px;
+            background: rgba(255, 255, 255, 0.02);
+        }
+
+        .img-wrap img {
+            width: 100%;
+            height: auto;
+            max-height: 40vh;
+            object-fit: cover;
+            display: block;
+        }
+
+        .facts-container {
+            display: grid;
+            grid-template-columns: 1fr;
+            gap: 10px;
+            width: 100%;
+            max-width: 700px;
+            margin-bottom: 1rem;
+        }
+
+        @media (min-width: 768px) {
+            .facts-container { grid-template-columns: 1fr 1fr; }
+        }
+
+        .fact-box {
+            border-left: 2px solid var(--accent);
+            padding-left: 12px;
+            text-align: left;
+            font-size: 0.8rem;
+        }
+
+        .fact-label {
+            color: var(--accent);
+            font-weight: 900;
+            font-size: 0.55rem;
+            display: block;
+        }
+
+        .action-btn {
+            border: 2px solid var(--accent);
+            color: var(--accent);
+            padding: 0.6rem 1.5rem;
+            font-family: 'Dela Gothic One', cursive;
+            text-transform: uppercase;
+            font-size: 0.7rem;
+            cursor: pointer;
+            background: transparent;
+        }
+
+        .action-btn:hover {
+            background: var(--accent);
+            color: white;
+        }
+
+        .back-link {
+            position: absolute;
+            top: 20px;
+            left: 20px;
+            font-weight: bold;
+            text-transform: uppercase;
+            font-size: 0.7rem;
+            color: var(--accent);
+            cursor: pointer;
+            z-index: 10;
+        }
+
+        .description {
+            max-height: 0;
+            overflow-y: auto; /* Добавляем прокрутку тексту, если он слишком большой */
+            transition: all 0.5s ease;
+            opacity: 0;
+            max-width: 700px;
+            text-align: left;
+            font-size: 0.95rem;
+            padding-right: 10px;
+        }
+
+        .description::-webkit-scrollbar { width: 4px; }
+        .description::-webkit-scrollbar-thumb { background: var(--accent); }
+
+        .description.open {
+            max-height: 25vh;
+            opacity: 1;
+            margin-top: 1rem;
+        }
+
+    </style>
+</head>
+<body>
+
+    <div id="main-wrapper">
+        
+        <!-- ГЛАВНАЯ -->
+        <section id="s-portal">
+            <p class="hype-font text-[var(--accent)] text-xl md:text-2xl mb-2 tracking-tighter">ДОСТОПРИМЕЧАТЕЛЬНОСТИ</p>
+            <h1 class="text-[16vw] md:text-[12vw] leading-[0.8]">КУРСКА</h1>
+            
+            <div class="menu-grid">
+                <div class="menu-btn" onclick="goTo(1)">
+                    <p class="text-[var(--accent)] text-[10px] mb-1">01</p>
+                    <span>ТРИУМФАЛЬНАЯ АРКА</span>
+                </div>
+                <div class="menu-btn" onclick="goTo(2)">
+                    <p class="text-[var(--accent)] text-[10px] mb-1">02</p>
+                    <span>ДРАМТЕАТР</span>
+                </div>
+                <div class="menu-btn" onclick="goTo(3)">
+                    <p class="text-[var(--accent)] text-[10px] mb-1">03</p>
+                    <span>ЗНАМЕНСКИЙ СОБОР</span>
+                </div>
+                <div class="menu-btn" onclick="goTo(4)">
+                    <p class="text-[var(--accent)] text-[10px] mb-1">04</p>
+                    <span>ХРАМ СРЕТЕНИЯ</span>
+                </div>
+            </div>
+        </section>
+
+        <!-- АРКА -->
+        <section id="s-arka">
+            <div class="back-link" onclick="goTo(0)">← НАЗАД К ВЫБОРУ</div>
+            <h2 class="text-3xl md:text-5xl mb-2">ТРИУМФАЛЬНАЯ АРКА</h2>
+            <div class="img-wrap"><img src="arka.jpg"></div>
+            <div class="facts-container">
+                <div class="fact-box"><span class="fact-label">ФАКТ 1</span> Высота сооружения — 24 метра.</div>
+                <div class="fact-box"><span class="fact-label">ФАКТ 2</span> Венчает арку бронзовая фигура Георгия Победоносца.</div>
+                <div class="fact-box"><span class="fact-label">ФАКТ 3</span> Построена к 55-летию Курской битвы в 1998 году.</div>
+                <div class="fact-box"><span class="fact-label">ФАКТ 4</span> На барельефах изображены реальные сцены сражений.</div>
+                <div class="fact-box"><span class="fact-label">ФАКТ 5</span> Входит в единый ансамбль мемориала «Курская дуга».</div>
+            </div>
+            <button class="action-btn" onclick="toggleD(this)">Полное описание</button>
+            <div class="description serif italic">
+                Курская Триумфальная арка — это величественный символ триумфа и вечной памяти, возведенный в 1998 году. Она стала архитектурным завершением мемориального комплекса, посвященного величайшему танковому сражению в истории Второй мировой войны. Автором проекта выступил известный архитектор Г. В. Баранов. <br><br> На вершине арки установлена 6-метровая конная статуя Георгия Победоносца, пронзающего копьем змея, что символизирует победу добра над злом. Стены арки украшены барельефами, на которых запечатлены подвиги советских солдат и командиров. В 2026 году это место остается главной «северной дверью» города, напоминая каждому въезжающему о героизме и несгибаемой воле жителей соловьиного края.
+            </div>
+        </section>
+
+        <!-- ДРАМТЕАТР -->
+        <section id="s-drama">
+            <div class="back-link" onclick="goTo(0)">← НАЗАД К ВЫБОРУ</div>
+            <h2 class="text-3xl md:text-5xl mb-2">ДРАМТЕАТР</h2>
+            <div class="img-wrap"><img src="drama.jpg"></div>
+            <div class="facts-container">
+                <div class="fact-box"><span class="fact-label">ФАКТ 1</span> Один из старейших театров России (с 1792 года).</div>
+                <div class="fact-box"><span class="fact-label">ФАКТ 2</span> Статуя Аполлона на крыше имеет высоту 8 метров.</div>
+                <div class="fact-box"><span class="fact-label">ФАКТ 3</span> Здесь начинал свой путь великий Михаил Щепкин.</div>
+                <div class="fact-box"><span class="fact-label">ФАКТ 4</span> Здание — классический образец сталинского ампира.</div>
+                <div class="fact-box"><span class="fact-label">ФАКТ 5</span> Вместимость главного зала — около 800 зрителей.</div>
+            </div>
+            <button class="action-btn" onclick="toggleD(this)">Полное описание</button>
+            <div class="description serif italic">
+                Курский государственный драматический театр имени А. С. Пушкина — истинное сердце культурной жизни региона. Его история началась более двух веков назад, а нынешнее величественное здание с мощной колоннадой было открыто в 1956 году после восстановления города. <br><br> Театр славится не только своей архитектурой, но и выдающейся акустикой, а также роскошным внутренним убранством в духе классических имперских театров: массивные хрустальные люстры, позолоченная лепнина и красный бархат. На этой сцене оживают лучшие произведения Чехова, Пушкина и Достоевского. В 2026 году театр продолжает оставаться лабораторией смыслов, где вековые традиции гармонично сочетаются с современными режиссерскими решениями.
+            </div>
+        </section>
+
+        <!-- СОБОР -->
+        <section id="s-sobor">
+            <div class="back-link" onclick="goTo(0)">← НАЗАД К ВЫБОРУ</div>
+            <h2 class="text-3xl md:text-5xl mb-2">ЗНАМЕНСКИЙ СОБОР</h2>
+            <div class="img-wrap"><img src="sobor.jpg"></div>
+            <div class="facts-container">
+                <div class="fact-box"><span class="fact-label">ФАКТ 1</span> Памятник победы в Отечественной войне 1812 года.</div>
+                <div class="fact-box"><span class="fact-label">ФАКТ 2</span> Диаметр главного купола составляет 20 метров.</div>
+                <div class="fact-box"><span class="fact-label">ФАКТ 3</span> В 1930-е годы в храме работал кинотеатр «Октябрь».</div>
+                <div class="fact-box"><span class="fact-label">ФАКТ 4</span> Построен в стиле высокого классицизма.</div>
+                <div class="fact-box"><span class="fact-label">ФАКТ 5</span> Главная духовная доминанта центральной части города.</div>
+            </div>
+            <button class="action-btn" onclick="toggleD(this)">Полное описание</button>
+            <div class="description serif italic">
+                Знаменский кафедральный собор — монументальное сооружение, возведенное в период с 1816 по 1826 годы. Храм стал не только духовным центром, но и архитектурным памятником в честь победы русского оружия в войне с Наполеоном. Его облик напоминает лучшие соборы Санкт-Петербурга и Рима. <br><br> Уникальный небесно-голубой купол, венчающий собор, парит над городом на высоте более 40 метров. Судьба собора в XX веке была драматичной — он пережил масштабную реконструкцию под кинотеатр, но в 90-е годы был возвращен церкви и полностью восстановлен. Сегодня Знаменский собор — это место силы, где под величественными сводами хранятся вековые традиции и одна из главных святынь соловьиного края.
+            </div>
+        </section>
+
+        <!-- ХРАМ -->
+        <section id="s-hram">
+            <div class="back-link" onclick="goTo(0)">← НАЗАД К ВЫБОРУ</div>
+            <h2 class="text-3xl md:text-5xl mb-2">ХРАМ СРЕТЕНИЯ</h2>
+            <div class="img-wrap"><img src="hram.jpg"></div>
+            <div class="facts-container">
+                <div class="fact-box"><span class="fact-label">ФАКТ 1</span> Храм памяти павших в афганской и чеченской войнах.</div>
+                <div class="fact-box"><span class="fact-label">ФАКТ 2</span> Шедевр современного византийского архитектурного стиля.</div>
+                <div class="fact-box"><span class="fact-label">ФАКТ 3</span> Единственный храм такого типа в новых районах города.</div>
+                <div class="fact-box"><span class="fact-label">ФАКТ 4</span> Стены храма выполнены из белоснежного камня.</div>
+                <div class="fact-box"><span class="fact-label">ФАКТ 5</span> Обладает уникальным резным каменным иконостасом.</div>
+            </div>
+            <button class="action-btn" onclick="toggleD(this)">Полное описание</button>
+            <div class="description serif italic">
+                Храм Сретения Господня и Анатолия Мученика — это жемчужина современного церковного зодчества, вписанная в ландшафт быстроразвивающихся районов Курска. Он был заложен в память о воинах, не вернувшихся из горячих точек, что делает его не только местом молитвы, но и важным памятником новейшей истории. <br><br> Архитектура храма сочетает в себе византийскую строгость форм и легкость современного минимализма. Белокаменная отделка фасада символизирует чистоту и свет, а внутренняя отделка поражает тонкостью работы резчиков по камню. В 2026 году храм является духовным маяком для тысяч жителей, создавая атмосферу умиротворения и покоя посреди шумного мегаполиса.
+            </div>
+        </section>
+
+    </div>
+
+    <script>
+        function goTo(index) {
+            const wrapper = document.getElementById('main-wrapper');
+            wrapper.style.transform = `translateY(-${index * 100}vh)`;
+            
+            document.querySelectorAll('.description').forEach(d => d.classList.remove('open'));
+            document.querySelectorAll('.action-btn').forEach(b => b.innerText = 'Полное описание');
+        }
+
+        function toggleD(btn) {
+            const content = btn.nextElementSibling;
+            content.classList.toggle('open');
+            btn.innerText = content.classList.contains('open') ? 'Свернуть' : 'Полное описание';
+        }
+
+        window.addEventListener('wheel', (e) => e.preventDefault(), { passive: false });
+        window.addEventListener('touchmove', (e) => e.preventDefault(), { passive: false });
+    </script>
+</body>
+</html>
